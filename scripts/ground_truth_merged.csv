@@ -1,0 +1,20 @@
+label,start_time,end_time,src,dst,technique,layer,note
+normal,2026-09-17T04:11:07.064550+00:00,2026-09-17T04:11:19.174722+00:00,mgmt-pc,serverA,normal_login,host,정상 단일 로그인 - 정상통과(TN)
+attack,2026-09-17T04:11:49.972714+00:00,2026-09-17T04:11:55.943713+00:00,raspberrypi,serverA,ssh_bruteforce,host,"hydra SSH bruteforce (7회 실패, 임계값5 초과) - 정탐(TP)"
+grayzone,2026-09-17T04:12:26.405956+00:00,2026-09-17T04:13:26.374400+00:00,mgmt-pc,serverA,typo_login,host,정상 사용자 오타 다발 - 과탐(FP) 유발
+attack,2026-09-17T04:13:56.837363+00:00,2026-09-17T04:15:18.890273+00:00,raspberrypi,serverA,slow_bruteforce,host,느린 브루트포스(20초 간격) - 룰 임계값 회피 - 미탐(FN)
+normal,2026-09-17T04:25:51.478929+00:00,2026-09-17T04:25:55.720327+00:00,hss,10.10.10.10,small_transfer,network,소량 정상 전송 1MB (임계값30MB 이하) - 정상통과(TN)
+attack,2026-09-17T04:26:25.773334+00:00,2026-09-17T04:26:56.319408+00:00,hss,10.10.10.10,data_exfil_bulk,network,"100MB 유심덤프 유출 via scp → 10.10.10.10 (success, 임계값30MB 대비 초과) - 정탐(TP)"
+grayzone,2026-09-17T04:27:26.383494+00:00,2026-09-17T04:27:50.560508+00:00,hss,10.10.10.10,normal_backup,network,"정상 백업배치 80MB (임계값30MB 초과이지만 정상, 근거: 정기 로그 아카이브/백업 파일 크기대) - 과탐(FP)"
+attack,2026-09-17T04:28:20.609747+00:00,2026-09-17T04:30:12.945560+00:00,hss,10.10.10.10,slow_exfil,network,분할 전송 10MB×3회 (임계값30MB 회피) - 미탐(FN)
+attack,2026-09-17T04:24:52.064762+00:00,2026-09-17T04:25:02.156684+00:00,serverB,hss,mass_query,host,scenario B step4 - mass HSS query before exfiltration
+grayzone,2026-09-17T04:26:52.091139+00:00,2026-09-17T04:26:52.096711+00:00,batch-job,hss,audit_batch,host,legitimate monthly audit batch; expected to trip the threshold but is not an attack
+normal,2026-09-17T04:23:52.007632+00:00,2026-09-17T04:27:53.294914+00:00,app-server,hss,baseline_query,host,baseline low-volume queries
+attack,2026-09-17T04:15:56.606752+00:00,2026-09-17T04:16:33.527587+00:00,raspberrypi,hss,lateral_movement,host,계정탈취 체인 라피->서버A->서버B->HSS - 정탐(TP)
+attack,2026-09-17T04:17:34.002306+00:00,2026-09-17T04:27:58.743221+00:00,raspberrypi,serverB,slow_lateral_movement,host,느린 횡이동(600초 간격) - 상관분석 시간창 회피 - 미탐(FN)
+normal,2026-09-17T06:24:26.581361+00:00,2026-09-17T06:24:27.058372+00:00,mgmt-pc,multi,single_server_access,host,정상 단일서버 접속 - 정상통과(TN)
+grayzone,2026-09-17T06:25:01.092327+00:00,2026-09-17T06:25:08.598473+00:00,mgmt-pc,multi,multi_server_admin,host,정상 관리자 다중서버 점검 - 과탐(FP) 유발
+normal,2026-09-17T04:09:44.760611+00:00,2026-09-17T04:09:44.763450+00:00,serverA,172.16.10.11,single_port_check,network,단일 포트 정상 접속 - 정상통과(TN)
+grayzone,2026-09-17T04:09:53.399826+00:00,2026-09-17T04:10:06.544701+00:00,serverA,172.16.10.11,healthcheck_scan,network,정기 헬스체크 스캔 - 과탐(FP) 유발
+attack,2026-09-17T04:10:14.709052+00:00,2026-09-17T04:10:42.832775+00:00,serverA,172.16.10.11,stealth_scan,network,은밀 소량 스캔 - 룰 임계값 회피 - 미탐(FN)
+attack,2026-09-17T05:24:17.890116+00:00,2026-09-17T05:24:31.677903+00:00,serverA,172.16.10.11,port_scan_full,network,nmap 전체포트 스캔 - 정탐(TP) [Suricata 커스텀 룰로 탐지 검증 완료]
