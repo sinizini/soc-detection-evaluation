@@ -108,7 +108,7 @@ def main() -> None:
     print(f"B({os.path.basename(args.csv_b)}): {len(bins_b)}개 구간")
     print(f"{args.mode.upper()} 결합: {len(result)}개 구간 -> {args.output}")
 
-    # 포함 관계 진단 — 결합이 의미를 갖는지 즉시 확인할 수 있다
+    # 포함 관계 진단 - 결합이 의미를 갖는지 즉시 확인할 수 있다
     if bins_a and bins_a <= bins_b:
         print("  [진단] A가 B에 완전히 포함됨. AND는 A와, OR은 B와 동일한 결과가 나옴")
     elif bins_b and bins_b <= bins_a:
